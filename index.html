@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ISU Mission Profile — Dr. Amara Osei-Bonsu</title>
+<meta name="description" content="International Space University Alumni Mission Profile"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#E8C547;--blue:#47B8E8;--deep:#050a14;
+  --surface:rgba(255,255,255,0.03);--border:rgba(255,255,255,0.07);
+  --text-dim:#8899BB;--text-mid:#CBD5E8;
+}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:white;font-family:'DM Sans',sans-serif;overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:rgba(232,197,71,0.2);border-radius:2px}
+
+/* ── ANIMATIONS ── */
+@keyframes starPulse{0%,100%{opacity:0;transform:scale(1)}50%{opacity:.8;transform:scale(1.3)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes rotateSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes rotateSlowR{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes orbitPulse{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes pingRing{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.2);opacity:0}}
+@keyframes slideRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes barGrow{from{width:0}to{width:var(--w)}}
+@keyframes countUp{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes networkPulse{0%,100%{stroke-opacity:.15}50%{stroke-opacity:.5}}
+@keyframes modalIn{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+.animate-up{opacity:0;animation:fadeUp .9s ease forwards}
+.delay-1{animation-delay:.15s}.delay-2{animation-delay:.3s}.delay-3{animation-delay:.45s}.delay-4{animation-delay:.6s}
+
+/* ── LAYOUT ── */
+.container{max-width:1240px;margin:0 auto;padding:0 32px}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;background:rgba(5,10,20,.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-brand{display:flex;align-items:center;gap:12px}
+.nav-logo{font-size:.55rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.nav-divider{width:1px;height:16px;background:var(--border)}
+.nav-section{font-size:.55rem;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.badge{font-size:.52rem;letter-spacing:2px;padding:4px 10px;border:1px solid rgba(71,184,232,.3);border-radius:20px;color:var(--blue);text-transform:uppercase}
+.badge.gold{border-color:rgba(232,197,71,.3);color:var(--gold)}
+
+/* ── STARS ── */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;border-radius:50%;background:white;animation:starPulse var(--dur) var(--delay) infinite ease-in-out}
+
+/* ── HERO ── */
+.hero{padding:56px 0 48px;position:relative;z-index:10}
+.hero-grid{display:grid;grid-template-columns:160px 1fr 280px;gap:52px;align-items:start}
+
+/* ── PATCH ── */
+.patch-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;animation:float 6s ease-in-out infinite}
+.patch-label{font-size:.58rem;letter-spacing:2.5px;color:rgba(232,197,71,.7);text-transform:uppercase;text-align:center}
+
+/* ── IDENTITY ── */
+.location-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.flag-name{font-size:1rem}
+.location-text{font-size:.65rem;color:var(--text-dim);letter-spacing:1px}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,3.8vw,3.2rem);font-weight:900;line-height:1.08;background:linear-gradient(140deg,white 35%,var(--text-dim) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+.role-label{font-size:.7rem;letter-spacing:2.5px;color:var(--blue);text-transform:uppercase;margin-bottom:20px}
+.hero-quote{font-size:.95rem;color:var(--text-mid);line-height:1.75;max-width:500px;font-style:italic;border-left:2px solid rgba(232,197,71,.4);padding-left:18px;margin-bottom:20px}
+.mission-statement{font-size:.78rem;color:var(--text-dim);line-height:1.7;max-width:480px}
+
+/* ── STATS ── */
+.stats-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr}
+.stat-cell{padding:18px 22px;text-align:center;position:relative}
+.stat-cell:nth-child(odd){border-right:1px solid var(--border)}
+.stat-cell:nth-child(-n+2){border-bottom:1px solid var(--border)}
+.stat-number{font-family:'Playfair Display',Georgia,serif;font-size:2.3rem;font-weight:700;color:var(--gold);text-shadow:0 0 24px rgba(232,197,71,.4);line-height:1}
+.stat-label{font-size:.6rem;letter-spacing:2px;color:var(--text-dim);margin-top:5px;text-transform:uppercase}
+.mission-status{padding:20px;border-top:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#47E8A0;box-shadow:0 0 12px rgba(71,232,160,.8);position:relative;flex-shrink:0}
+.status-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(71,232,160,.4);animation:pingRing 2s infinite}
+.status-text{font-size:.65rem;color:var(--text-dim);letter-spacing:1px}
+.status-text strong{color:white;display:block;font-size:.72rem;margin-bottom:2px}
+
+/* ── SECTION HEADERS ── */
+.section-eyebrow{font-size:.58rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+.section-title{font-family:'Playfair Display',Georgia,serif;font-size:1.05rem;color:white;margin-bottom:4px}
+.section-sub{font-size:.7rem;color:var(--text-dim)}
+
+/* ── PANELS ── */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px}
+.panel-sm{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
+
+/* ── MAIN GRID ── */
+.main-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-bottom:22px;position:relative;z-index:10}
+.full-width{grid-column:1/-1}
+
+/* ── TIMELINE ── */
+.timeline{overflow-y:auto;max-height:400px;padding-right:6px}
+.tl-item{display:flex;gap:14px;padding:11px 0 11px 20px;border-left:2px solid rgba(255,255,255,.08);margin-left:8px;cursor:pointer;transition:all .3s;position:relative}
+.tl-item:hover,.tl-item.active{border-left-color:var(--gold)}
+.tl-dot{position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid var(--deep);transition:all .3s}
+.tl-item.isu-event .tl-dot{background:var(--gold)}
+.tl-item.active .tl-dot,.tl-item:hover .tl-dot{transform:scale(1.4);box-shadow:0 0 12px currentColor}
+.tl-year{font-size:.65rem;color:var(--gold);font-family:'DM Mono',monospace;min-width:34px;padding-top:2px}
+.tl-content{flex:1}
+.tl-event{font-size:.82rem;color:white;font-weight:500;margin-bottom:2px}
+.tl-detail{font-size:.7rem;color:var(--text-dim);line-height:1.5;max-height:0;overflow:hidden;transition:max-height .4s ease}
+.tl-item.active .tl-detail{max-height:60px}
+.tl-isu-tag{font-size:.55rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;white-space:nowrap;padding-top:2px;margin-left:auto}
+.tl-legend{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:18px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:.62rem;color:var(--text-dim)}
+.legend-dot{width:7px;height:7px;border-radius:50%}
+
+/* ── COMPETENCY BARS ── */
+.skill-row{margin-bottom:16px}
+.skill-header{display:flex;justify-content:space-between;margin-bottom:6px}
+.skill-name{font-size:.7rem;letter-spacing:1.5px;color:var(--text-dim);text-transform:uppercase}
+.skill-pct{font-size:.7rem;font-family:'DM Mono',monospace}
+.skill-track{height:4px;background:rgba(255,255,255,.05);border-radius:2px;overflow:hidden}
+.skill-bar{height:100%;border-radius:2px;width:0;transition:width 1.4s cubic-bezier(.16,1,.3,1)}
+
+/* ── NETWORK GLOBE ── */
+.globe-wrap{position:relative;height:180px;display:flex;align-items:center;justify-content:center;margin:16px 0}
+.orbit-ring{position:absolute;border-radius:50%;border-style:solid;border-color:rgba(232,197,71,.12)}
+.earth{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#1a5a8a,#0a2040);border:2px solid rgba(71,184,232,.4);box-shadow:0 0 28px rgba(71,184,232,.25);z-index:3;position:relative}
+.orbit-flag{position:absolute;font-size:.9rem;z-index:4;transition:transform .3s}
+.network-stat{display:flex;justify-content:space-around;padding-top:14px;border-top:1px solid var(--border);margin-top:8px}
+.net-val{font-size:.62rem;text-align:center}
+.net-val span{display:block;font-family:'DM Mono',monospace;color:var(--gold);font-size:.9rem;margin-bottom:3px}
+
+/* ── CREW CARDS ── */
+.crew-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all .3s;margin-bottom:9px;position:relative;overflow:hidden}
+.crew-card:hover{background:rgba(232,197,71,.06);border-color:rgba(232,197,71,.25);transform:translateX(4px)}
+.crew-avatar{width:38px;height:38px;border-radius:50%;border:2px solid rgba(232,197,71,.25);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.crew-name{font-size:.8rem;color:white;font-weight:500;margin-bottom:2px}
+.crew-role{font-size:.65rem;color:var(--text-dim)}
+.crew-connection{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:#47E8A0;opacity:.7}
+.crew-more{text-align:center;padding-top:12px;border-top:1px solid var(--border);margin-top:6px;font-size:.65rem;color:var(--blue);cursor:pointer;letter-spacing:.5px}
+
+/* ── NETWORK GRAPH ── */
+.network-section{position:relative;z-index:10;margin-bottom:22px}
+.network-canvas-wrap{position:relative;height:320px;background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+#networkCanvas{width:100%;height:100%;display:block}
+.network-overlay{position:absolute;top:20px;left:24px}
+.network-tooltip{position:absolute;background:rgba(5,10,20,.95);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:.72rem;pointer-events:none;display:none;z-index:20;min-width:160px}
+.network-tooltip .tt-name{font-weight:600;color:white;margin-bottom:3px}
+.network-tooltip .tt-role{color:var(--text-dim);font-size:.65rem}
+.network-tooltip .tt-cohort{color:var(--gold);font-size:.6rem;letter-spacing:1px;margin-top:5px}
+
+/* ── SIAM MESSAGE ── */
+.siam-wrap{position:relative;z-index:10;margin-bottom:22px;opacity:0}
+.siam-wrap.visible{animation:slideRight .9s ease forwards}
+.siam-card{background:linear-gradient(135deg,rgba(232,197,71,.06),rgba(71,184,232,.04));border:1px solid rgba(232,197,71,.2);border-radius:20px;padding:28px 32px;display:flex;align-items:flex-start;gap:24px;position:relative;overflow:hidden}
+.siam-topline{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,197,71,.5),transparent)}
+.siam-avatar-wrap{position:relative;flex-shrink:0}
+.siam-avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#1a3a5c,#0a1a2e);border:2px solid rgba(232,197,71,.4);display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 0 24px rgba(232,197,71,.2)}
+.siam-verified{position:absolute;bottom:-2px;right:-2px;width:18px;height:18px;border-radius:50%;background:var(--blue);border:2px solid var(--deep);display:flex;align-items:center;justify-content:center;font-size:.5rem;color:white;font-weight:700}
+.siam-meta{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.siam-name{font-size:.88rem;font-weight:600;color:white}
+.siam-title{font-size:.6rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase}
+.siam-quote{font-size:.9rem;color:var(--text-mid);line-height:1.75;font-style:italic;max-width:640px}
+.siam-actions{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.btn-primary{background:rgba(232,197,71,.15);border:1px solid rgba(232,197,71,.3);color:var(--gold);padding:10px 20px;border-radius:10px;font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-primary:hover{background:rgba(232,197,71,.25)}
+.btn-secondary{background:transparent;border:1px solid var(--border);color:var(--text-dim);padding:10px 20px;border-radius:10px;font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-secondary:hover{border-color:rgba(255,255,255,.2);color:white}
+
+/* ── NEXT MISSION ── */
+.next-mission{background:linear-gradient(135deg,rgba(71,184,232,.06),rgba(232,197,71,.04));border:1px solid rgba(71,184,232,.2);border-radius:20px;padding:28px}
+.mission-options{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:20px}
+.mission-option{border:1px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.mission-option:hover{border-color:rgba(232,197,71,.3);background:rgba(232,197,71,.05);transform:translateY(-3px)}
+.mo-icon{font-size:1.4rem;margin-bottom:10px}
+.mo-title{font-size:.8rem;font-weight:600;color:white;margin-bottom:5px}
+.mo-desc{font-size:.68rem;color:var(--text-dim);line-height:1.5;margin-bottom:12px}
+.mo-tag{font-size:.58rem;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase}
+.mo-glow{position:absolute;top:0;right:0;width:60px;height:60px;background:radial-gradient(circle,rgba(232,197,71,.08),transparent);border-radius:50%}
+
+/* ── GLOBAL COHORTS ── */
+.cohorts-section{position:relative;z-index:10;margin-bottom:22px}
+.cohort-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:16px}
+.cohort-cell{border:1px solid var(--border);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .3s}
+.cohort-cell:hover,.cohort-cell.active{border-color:rgba(232,197,71,.4);background:rgba(232,197,71,.06)}
+.cohort-year{font-size:.68rem;font-family:'DM Mono',monospace;color:var(--gold);margin-bottom:4px}
+.cohort-count{font-size:1.1rem;font-weight:700;color:white}
+.cohort-label{font-size:.55rem;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+.cohort-flags{font-size:.7rem;margin-top:5px;letter-spacing:1px}
+
+/* ── LIVE FEED ── */
+.feed-section{position:relative;z-index:10;margin-bottom:22px}
+.feed-items{display:flex;flex-direction:column;gap:0}
+.feed-item{padding:14px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:14px;animation:fadeIn .5s ease forwards}
+.feed-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:2px}
+.feed-text{font-size:.78rem;color:var(--text-mid);line-height:1.5;flex:1}
+.feed-text strong{color:white}
+.feed-time{font-size:.6rem;color:var(--text-dim);white-space:nowrap;font-family:'DM Mono',monospace;padding-top:3px}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(5,10,20,.85);backdrop-filter:blur(8px);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:#0d1628;border:1px solid rgba(232,197,71,.2);border-radius:24px;padding:36px;max-width:520px;width:90%;animation:modalIn .4s ease;position:relative}
+.modal-close{position:absolute;top:16px;right:20px;background:transparent;border:none;color:var(--text-dim);font-size:1.2rem;cursor:pointer;line-height:1}
+.modal-close:hover{color:white}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{display:flex;justify-content:center;gap:32px;padding:40px 0 60px;position:relative;z-index:10}
+.bottom-nav a{font-size:.62rem;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;text-decoration:none;cursor:pointer;transition:color .2s;padding-bottom:2px}
+.bottom-nav a:hover{color:var(--gold)}
+.bottom-nav a.active{color:var(--gold);border-bottom:1px solid rgba(232,197,71,.4)}
+
+/* ── AMBIENT GLOW ── */
+.glow-top{position:fixed;top:-20%;left:50%;transform:translateX(-50%);width:900px;height:400px;border-radius:50%;background:radial-gradient(ellipse,rgba(71,184,232,.05) 0%,transparent 70%);pointer-events:none;z-index:0}
+.glow-left{position:fixed;bottom:20%;left:-10%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(232,197,71,.03) 0%,transparent 70%);pointer-events:none;z-index:0}
+
+/* ── SHIMMER TEXT ── */
+.shimmer{background:linear-gradient(90deg,var(--gold) 0%,white 50%,var(--gold) 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .main-grid{grid-template-columns:1fr}
+  .mission-options{grid-template-columns:1fr}
+  .cohort-grid{grid-template-columns:repeat(3,1fr)}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div class="glow-top"></div>
+<div class="glow-left"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">International Space University</div>
+    <div class="nav-divider"></div>
+    <div class="nav-section">Mission Profile</div>
+  </div>
+  <div class="nav-actions">
+    <div class="badge">Active</div>
+    <div class="badge gold">ISU Verified</div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+
+      <!-- PATCH -->
+      <div class="patch-wrap animate-up">
+        <svg viewBox="0 0 140 140" width="150" height="150">
+          <defs>
+            <radialGradient id="pb" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#1a2744"/>
+              <stop offset="100%" stop-color="#06090f"/>
+            </radialGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle cx="70" cy="70" r="66" fill="none" stroke="#E8C547" stroke-width="3.5"/>
+          <circle cx="70" cy="70" r="59" fill="url(#pb)"/>
+          <circle cx="70" cy="70" r="54" fill="none" stroke="rgba(232,197,71,.2)" stroke-width="1"/>
+          <!-- Star ring -->
+          <g filter="url(#glow)">
+            <circle cx="70" cy="16" r="1.8" fill="#E8C547"/><circle cx="109" cy="29" r="1.8" fill="#E8C547"/>
+            <circle cx="124" cy="70" r="1.8" fill="#E8C547"/><circle cx="109" cy="111" r="1.8" fill="#E8C547"/>
+            <circle cx="70" cy="124" r="1.8" fill="#E8C547"/><circle cx="31" cy="111" r="1.8" fill="#E8C547"/>
+            <circle cx="16" cy="70" r="1.8" fill="#E8C547"/><circle cx="31" cy="29" r="1.8" fill="#E8C547"/>
+          </g>
+          <!-- Earth -->
+          <ellipse cx="70" cy="96" rx="32" ry="11" fill="none" stroke="#47B8E8" stroke-width="1.5" opacity=".75"/>
+          <ellipse cx="70" cy="96" rx="25" ry="8" fill="#1a3a5c" opacity=".5"/>
+          <!-- Orbit ellipse -->
+          <ellipse cx="70" cy="70" rx="35" ry="14" fill="none" stroke="rgba(232,197,71,.4)" stroke-width="1" stroke-dasharray="4 4" transform="rotate(-22 70 70)"/>
+          <!-- Satellite -->
+          <circle cx="96" cy="58" r="3.5" fill="#E8C547" filter="url(#glow)"/>
+          <!-- Africa silhouette hint -->
+          <path d="M65,45 Q72,40 76,48 Q82,52 80,62 Q82,70 76,78 Q72,85 68,80 Q62,75 64,67 Q60,58 65,45Z" fill="rgba(232,197,71,.12)" stroke="rgba(232,197,71,.3)" stroke-width=".8"/>
+          <!-- Top text -->
+          <path id="topArc" d="M 12,70 A 58,58 0 0,1 128,70" fill="none"/>
+          <text font-size="7.5" font-family="serif" letter-spacing="2.5" fill="#E8C547">
+            <textPath href="#topArc" start-offset="10%">INTERNATIONAL SPACE UNIVERSITY</textPath>
+          </text>
+          <!-- Bottom text -->
+          <path id="botArc" d="M 14,78 A 58,58 0 0,0 126,78" fill="none"/>
+          <text font-size="9" font-family="monospace" letter-spacing="2" fill="#47B8E8">
+            <textPath href="#botArc" start-offset="24%">SSP · XI · 2011</textPath>
+          </text>
+        </svg>
+        <div class="patch-label">SSP 2011 · Strasbourg</div>
+      </div>
+
+      <!-- IDENTITY -->
+      <div class="animate-up delay-1">
+        <div class="location-row">
+          <span class="flag-name">🇬🇭</span>
+          <span class="location-text">Addis Ababa, Ethiopia · African Union HQ</span>
+        </div>
+        <h1>Dr. Amara<br>Osei-Bonsu</h1>
+        <div class="role-label">Satellite Systems Engineer → Space Policy Director</div>
+        <div class="hero-quote">"ISU gave me the vocabulary to speak across every discipline. It gave me the people to call at 2am."</div>
+        <div class="mission-statement">Building the regulatory infrastructure for Africa's space future. One policy framework at a time, one generation at a time.</div>
+      </div>
+
+      <!-- STATS CARD -->
+      <div class="animate-up delay-2">
+        <div class="stats-card">
+          <div class="stats-grid">
+            <div class="stat-cell"><div class="stat-number" data-target="14">0</div><div class="stat-label">Countries</div></div>
+            <div class="stat-cell"><div class="stat-number" data-target="312">0</div><div class="stat-label">Collaborators</div></div>
+            <div class="stat-cell"><div class="stat-number" data-target="3">0</div><div class="stat-label">ISU Programs</div></div>
+            <div class="stat-cell"><div class="stat-number" data-target="13">0</div><div class="stat-label">Years Active</div></div>
+          </div>
+          <div class="mission-status">
+            <div class="status-dot"></div>
+            <div class="status-text">
+              <strong>Mission: Active</strong>
+              AU Space Policy Framework — 54 nations · In progress
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid animate-up delay-2">
+
+    <!-- TIMELINE PANEL -->
+    <div class="panel">
+      <div style="margin-bottom:22px">
+        <div class="section-eyebrow">Mission Log</div>
+        <div class="section-title">Career Trajectory</div>
+        <div class="section-sub">Click any event to expand</div>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="tl-item isu-event active" data-year="2011">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2011</div>
+          <div class="tl-content">
+            <div class="tl-event">SSP · Strasbourg</div>
+            <div class="tl-detail">Team Project: Lunar Resource Governance Framework — 11 nationalities, 9 weeks</div>
+          </div>
+          <div class="tl-isu-tag">ISU ★</div>
+        </div>
+        <div class="tl-item isu-event" data-year="2013">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2013</div>
+          <div class="tl-content">
+            <div class="tl-event">MSS Graduate · ISU</div>
+            <div class="tl-detail">Thesis: International Space Law in Emerging Economies — cited in 3 UN working papers</div>
+          </div>
+          <div class="tl-isu-tag">ISU ★</div>
+        </div>
+        <div class="tl-item" data-year="2015">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2015</div>
+          <div class="tl-content">
+            <div class="tl-event">UNOOSA Fellow · Vienna</div>
+            <div class="tl-detail">Space Applications for Sustainable Development — Sub-Saharan Africa focus</div>
+          </div>
+        </div>
+        <div class="tl-item isu-event" data-year="2018">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2018</div>
+          <div class="tl-content">
+            <div class="tl-event">ISU Executive Program</div>
+            <div class="tl-detail">Space Business & Entrepreneurship · Houston — 3 days, 60 executives, 28 countries</div>
+          </div>
+          <div class="tl-isu-tag">ISU ★</div>
+        </div>
+        <div class="tl-item" data-year="2019">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2019</div>
+          <div class="tl-content">
+            <div class="tl-event">Ghana Space Agency</div>
+            <div class="tl-detail">Co-founded national remote sensing program — first operational Earth observation capability</div>
+          </div>
+        </div>
+        <div class="tl-item isu-event" data-year="2022">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2022</div>
+          <div class="tl-content">
+            <div class="tl-event">ISU Mentor</div>
+            <div class="tl-detail">Mentored 8 SSP participants from Sub-Saharan Africa — 3 now lead national programs</div>
+          </div>
+          <div class="tl-isu-tag">ISU ★</div>
+        </div>
+        <div class="tl-item" data-year="2024">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2024</div>
+          <div class="tl-content">
+            <div class="tl-event">African Union · Director</div>
+            <div class="tl-detail">Appointed Director of Space Policy — coordinating space programs across 54 member states</div>
+          </div>
+        </div>
+        <div class="tl-item isu-event" data-year="2025">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2025</div>
+          <div class="tl-content">
+            <div class="tl-event">ISU Advisory Board</div>
+            <div class="tl-detail">Joining the Board — championing Global South access and regional hub development</div>
+          </div>
+          <div class="tl-isu-tag">ISU ★</div>
+        </div>
+      </div>
+      <div class="tl-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>ISU Event</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Career</div>
+      </div>
+    </div>
+
+    <!-- COMPETENCY + GLOBE COLUMN -->
+    <div style="display:flex;flex-direction:column;gap:20px">
+
+      <!-- COMPETENCY MAP -->
+      <div class="panel">
+        <div style="margin-bottom:22px">
+          <div class="section-eyebrow">Competency Map</div>
+          <div class="section-title">Interdisciplinary Range</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">Space Policy</span><span class="skill-pct" style="color:#E8C547">95%</span></div>
+          <div class="skill-track"><div class="skill-bar" style="--w:95%;background:linear-gradient(90deg,rgba(232,197,71,.5),#E8C547);box-shadow:0 0 10px rgba(232,197,71,.4)"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">International Law</span><span class="skill-pct" style="color:#47B8E8">88%</span></div>
+          <div class="skill-track"><div class="skill-bar" style="--w:88%;background:linear-gradient(90deg,rgba(71,184,232,.5),#47B8E8);box-shadow:0 0 10px rgba(71,184,232,.4)"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">Internat'l Relations</span><span class="skill-pct" style="color:#C447E8">91%</span></div>
+          <div class="skill-track"><div class="skill-bar" style="--w:91%;background:linear-gradient(90deg,rgba(196,71,232,.5),#C447E8);box-shadow:0 0 10px rgba(196,71,232,.4)"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">Systems Engineering</span><span class="skill-pct" style="color:#E87B47">72%</span></div>
+          <div class="skill-track"><div class="skill-bar" style="--w:72%;background:linear-gradient(90deg,rgba(232,123,71,.5),#E87B47);box-shadow:0 0 10px rgba(232,123,71,.4)"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">Remote Sensing</span><span class="skill-pct" style="color:#47E8A0">65%</span></div>
+          <div class="skill-track"><div class="skill-bar" style="--w:65%;background:linear-gradient(90deg,rgba(71,232,160,.5),#47E8A0);box-shadow:0 0 10px rgba(71,232,160,.4)"></div></div>
+        </div>
+      </div>
+
+      <!-- GLOBAL REACH -->
+      <div class="panel">
+        <div class="section-eyebrow">Global Footprint</div>
+        <div class="section-title" style="margin-bottom:0">Active across 14 nations</div>
+        <div class="globe-wrap" id="globeWrap">
+          <div class="orbit-ring" style="width:80px;height:32px;animation:rotateSlow 12s linear infinite;border-width:1px"></div>
+          <div class="orbit-ring" style="width:110px;height:44px;animation:rotateSlowR 18s linear infinite;border-width:1px;border-color:rgba(71,184,232,.15)"></div>
+          <div class="orbit-ring" style="width:145px;height:58px;animation:rotateSlow 28s linear infinite;border-width:1px"></div>
+          <div class="earth"></div>
+        </div>
+        <div class="network-stat">
+          <div class="net-val"><span>54</span>AU Nations</div>
+          <div class="net-val"><span>14</span>Direct Projects</div>
+          <div class="net-val"><span>6,000+</span>ISU Network</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREW COLUMN -->
+    <div class="panel">
+      <div style="margin-bottom:20px">
+        <div class="section-eyebrow">SSP 2011 · Your Cohort</div>
+        <div class="section-title">Your Crew</div>
+        <div class="section-sub">Where your mission partners went</div>
+      </div>
+      <div id="crewList">
+        <div class="crew-card" onclick="openCrewModal(0)">
+          <div class="crew-avatar" style="background:hsl(200,60%,18%)">🇯🇵</div>
+          <div><div class="crew-name">Kenji Watanabe</div><div class="crew-role">Launch Director · JAXA</div></div>
+          <div class="crew-connection"></div>
+        </div>
+        <div class="crew-card" onclick="openCrewModal(1)">
+          <div class="crew-avatar" style="background:hsl(267,60%,18%)">🇮🇹</div>
+          <div><div class="crew-name">Sofia Marchetti</div><div class="crew-role">CEO · Orbital Logistics SpA</div></div>
+          <div class="crew-connection"></div>
+        </div>
+        <div class="crew-card" onclick="openCrewModal(2)">
+          <div class="crew-avatar" style="background:hsl(40,60%,18%)">🇦🇪</div>
+          <div><div class="crew-name">Yusuf Al-Rashid</div><div class="crew-role">CTO · Gulf Space Agency</div></div>
+          <div class="crew-connection"></div>
+        </div>
+        <div class="crew-card" onclick="openCrewModal(3)">
+          <div class="crew-avatar" style="background:hsl(350,60%,18%)">🇮🇳</div>
+          <div><div class="crew-name">Priya Nair</div><div class="crew-role">Astronaut Candidate · ISRO</div></div>
+          <div class="crew-connection"></div>
+        </div>
+        <div class="crew-card" onclick="openCrewModal(4)">
+          <div class="crew-avatar" style="background:hsl(130,60%,18%)">🇧🇷</div>
+          <div><div class="crew-name">Carlos Mendes</div><div class="crew-role">Director · Brazilian Space Agency</div></div>
+          <div class="crew-connection"></div>
+        </div>
+        <div class="crew-card" onclick="openCrewModal(5)">
+          <div class="crew-avatar" style="background:hsl(170,60%,18%)">🇷🇺</div>
+          <div><div class="crew-name">Elena Kozlov</div><div class="crew-role">Space Law Prof · MIT</div></div>
+          <div class="crew-connection"></div>
+        </div>
+      </div>
+      <div class="crew-more" onclick="showAllCrew()">View all 87 SSP 2011 alumni →</div>
+    </div>
+  </div>
+
+  <!-- NETWORK GRAPH SECTION -->
+  <div class="network-section animate-up delay-3">
+    <div class="panel" style="padding:0;overflow:hidden">
+      <div class="network-overlay">
+        <div class="section-eyebrow">ISU Global Network</div>
+        <div class="section-title">6,000 Alumni · 110 Countries</div>
+        <div class="section-sub" style="margin-top:4px">Your connections shown in gold · Hover any node</div>
+      </div>
+      <div class="network-canvas-wrap">
+        <canvas id="networkCanvas"></canvas>
+        <div class="network-tooltip" id="networkTooltip">
+          <div class="tt-name"></div>
+          <div class="tt-role"></div>
+          <div class="tt-cohort"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIAM MESSAGE -->
+  <div class="siam-wrap" id="siamWrap">
+    <div class="siam-card">
+      <div class="siam-topline"></div>
+      <div class="siam-avatar-wrap">
+        <div class="siam-avatar">🚀</div>
+        <div class="siam-verified">✓</div>
+      </div>
+      <div style="flex:1">
+        <div class="siam-meta">
+          <span class="siam-name">Dr. Siam Proctor</span>
+          <div style="width:1px;height:14px;background:var(--border)"></div>
+          <span class="siam-title">Astronaut · ISU Alumni Engagement Director</span>
+        </div>
+        <div class="siam-quote">"Amara — I watched what you built in Ghana from the ISS feed. You proved that a single person with the right network can change an entire continent's relationship with space. That network started in Strasbourg. The Mission Debrief 2025 needs you in the room — not as an alumna. As faculty."</div>
+      </div>
+      <div class="siam-actions">
+        <button class="btn-primary" onclick="openRespond()">Respond</button>
+        <button class="btn-secondary" onclick="openDebrief()">View Mission Debrief 2025</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEXT MISSION SECTION -->
+  <div class="animate-up delay-3" style="margin-bottom:22px;position:relative;z-index:10">
+    <div class="next-mission">
+      <div class="section-eyebrow">Next Mission</div>
+      <div class="section-title">Where does your career go next?</div>
+      <div class="section-sub" style="margin-top:4px">ISU programs matched to your trajectory</div>
+      <div class="mission-options">
+        <div class="mission-option" onclick="selectMission(this,'faculty')">
+          <div class="mo-glow"></div>
+          <div class="mo-icon">🎓</div>
+          <div class="mo-title">Become ISU Faculty</div>
+          <div class="mo-desc">Share what you built. Shape the next generation of space policy leaders from emerging economies.</div>
+          <div class="mo-tag">By invitation · 2025</div>
+        </div>
+        <div class="mission-option" onclick="selectMission(this,'executive')">
+          <div class="mo-glow"></div>
+          <div class="mo-icon">🌍</div>
+          <div class="mo-title">Executive Program · Nairobi</div>
+          <div class="mo-desc">Lead the inaugural ISU Executive Space Course in Africa — 60 decision-makers, 3 days, your city.</div>
+          <div class="mo-tag">Launching 2026</div>
+        </div>
+        <div class="mission-option" onclick="selectMission(this,'mentor')">
+          <div class="mo-glow"></div>
+          <div class="mo-icon">🛰️</div>
+          <div class="mo-title">SSP 2025 Mentor</div>
+          <div class="mo-desc">8 weeks, one team, an unsolved problem in your domain. The highest-leverage hour of your year.</div>
+          <div class="mo-tag">Applications Open</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL COHORT EXPLORER -->
+  <div class="cohorts-section animate-up delay-4">
+    <div class="panel">
+      <div style="margin-bottom:20px">
+        <div class="section-eyebrow">The ISU Generation</div>
+        <div class="section-title">SSP Alumni by Cohort Year</div>
+        <div class="section-sub">Click a year to see who's in your network</div>
+      </div>
+      <div class="cohort-grid" id="cohortGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE ACTIVITY FEED -->
+  <div class="feed-section animate-up delay-4" style="margin-top:22px">
+    <div class="panel">
+      <div style="margin-bottom:20px;display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div class="section-eyebrow">Network Activity</div>
+          <div class="section-title">Your ISU World, Right Now</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="width:6px;height:6px;border-radius:50%;background:#47E8A0;box-shadow:0 0 8px rgba(71,232,160,.8)"></div>
+          <span style="font-size:.62rem;color:var(--text-dim);letter-spacing:1px">LIVE</span>
+        </div>
+      </div>
+      <div class="feed-items" id="feedItems"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <a class="active">Mission Profile</a>
+    <a>My Crew</a>
+    <a>Next Mission</a>
+    <a>ISU Network</a>
+    <a>Mission Debrief 2025</a>
+  </nav>
+
+</div><!-- end container -->
+
+<!-- MODALS -->
+<div class="modal-overlay" id="crewModal" onclick="if(event.target===this)closeModal('crewModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('crewModal')">✕</button>
+    <div id="crewModalContent"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="respondModal" onclick="if(event.target===this)closeModal('respondModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('respondModal')">✕</button>
+    <div style="margin-bottom:20px">
+      <div class="section-eyebrow">Message to Siam</div>
+      <div class="section-title">Your Response</div>
+    </div>
+    <textarea id="respondText" style="width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:16px;color:white;font-family:'DM Sans',sans-serif;font-size:.85rem;line-height:1.6;resize:vertical;min-height:120px;outline:none" placeholder="Siam — thank you. Yes. Let's talk about Nairobi..."></textarea>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn-secondary" onclick="closeModal('respondModal')">Cancel</button>
+      <button class="btn-primary" onclick="sendResponse()">Send Message</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="missionModal" onclick="if(event.target===this)closeModal('missionModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('missionModal')">✕</button>
+    <div id="missionModalContent"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="successModal" onclick="if(event.target===this)closeModal('successModal')">
+  <div class="modal" style="text-align:center">
+    <div style="font-size:2.5rem;margin-bottom:16px">🚀</div>
+    <div class="section-title" style="font-size:1.3rem;margin-bottom:10px">Message Sent</div>
+    <div style="font-size:.82rem;color:var(--text-dim);line-height:1.6;margin-bottom:24px">Siam will receive your response. This is how missions begin — one conversation at a time.</div>
+    <button class="btn-primary" onclick="closeModal('successModal')" style="margin:0 auto">Close</button>
+  </div>
+</div>
+
+<script>
+// ── STARS ──
+const starWrap = document.getElementById('stars');
+for(let i=0;i<140;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${Math.random()*2+.5}px;height:${Math.random()*2+.5}px;--dur:${Math.random()*3+2}s;--delay:${Math.random()*5}s`;
+  starWrap.appendChild(s);
+}
+
+// ── COUNTER ANIMATION ──
+function animateCount(el,target,duration=1800){
+  let start=null;
+  const step=ts=>{
+    if(!start)start=ts;
+    const p=Math.min((ts-start)/duration,1);
+    const ease=p<.5?2*p*p:(4-2*p)*p-1;
+    el.textContent=Math.floor(ease*target);
+    if(p<1)requestAnimationFrame(step);
+    else el.textContent=target;
+  };
+  requestAnimationFrame(step);
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      animateCount(el,+el.dataset.target);
+      obs.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-target]').forEach(el=>obs.observe(el));
+
+// ── SKILL BARS ──
+const barObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-bar').forEach(b=>{
+        b.style.width=b.style.getPropertyValue('--w');
+      });
+      barObs.unobserve(e.target);
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.panel').forEach(p=>barObs.observe(p));
+
+// ── TIMELINE ──
+document.querySelectorAll('.tl-item').forEach(item=>{
+  item.addEventListener('click',()=>{
+    document.querySelectorAll('.tl-item').forEach(i=>i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+// ── ORBITAL FLAGS ──
+const flags=['🇬🇭','🇺🇸','🇫🇷','🇯🇵','🇦🇺','🇧🇷','🇩🇪','🇨🇦'];
+const gw=document.getElementById('globeWrap');
+flags.forEach((f,i)=>{
+  const el=document.createElement('div');
+  el.className='orbit-flag';
+  el.textContent=f;
+  const angle=(i/flags.length)*360;
+  el.style.cssText=`transform:rotate(${angle}deg) translateX(68px) rotate(-${angle}deg);animation:orbitPulse ${2+i*.35}s ${i*.2}s infinite ease-in-out`;
+  gw.appendChild(el);
+});
+
+// ── SIAM MESSAGE ──
+setTimeout(()=>{
+  const sw=document.getElementById('siamWrap');
+  sw.classList.add('visible');
+},1800);
+
+// ── NETWORK CANVAS ──
+const canvas=document.getElementById('networkCanvas');
+const ctx=canvas.getContext('2d');
+let nodes=[],mouse={x:-999,y:-999};
+const tooltip=document.getElementById('networkTooltip');
+const alumni=[
+  {name:'Kenji Watanabe',role:'Launch Director · JAXA',cohort:'SSP 2011',connected:true},
+  {name:'Sofia Marchetti',role:'CEO · Orbital Logistics',cohort:'SSP 2011',connected:true},
+  {name:'Priya Nair',role:'Astronaut Candidate · ISRO',cohort:'SSP 2011',connected:true},
+  {name:'Carlos Mendes',role:'Director · INPE Brazil',cohort:'SSP 2011',connected:true},
+  {name:'Elena Kozlov',role:'Space Law · MIT',cohort:'SSP 2011',connected:true},
+  {name:'Yusuf Al-Rashid',role:'CTO · Gulf Space Agency',cohort:'SSP 2011',connected:true},
+  {name:'Marie Dubois',role:'ESA Mission Planner',cohort:'SSP 2014',connected:false},
+  {name:'Aditya Kumar',role:'ISRO Engineer',cohort:'SSP 2016',connected:false},
+  {name:'Zhang Wei',role:'CNSA Policy Lead',cohort:'SSP 2013',connected:false},
+  {name:'Fatima Hassan',role:'UAE Space Agency',cohort:'SSP 2017',connected:false},
+  {name:'Lars Eriksson',role:'Rocket Lab Engineer',cohort:'SSP 2015',connected:false},
+  {name:'Aigerim Bekova',role:'KazCosmos Director',cohort:'SSP 2012',connected:false},
+  {name:'Pedro Santos',role:'AEB Brazil Lead',cohort:'SSP 2018',connected:false},
+  {name:'Yemi Adeyemi',role:'NigeriaSat Program',cohort:'SSP 2019',connected:false},
+  {name:'Hiroshi Tanaka',role:'Sony Space CEO',cohort:'SSP 2014',connected:false},
+  {name:'Ingrid Berg',role:'ESA Astronaut',cohort:'SSP 2010',connected:false},
+  {name:'Omar Khalid',role:'Saudi Space Director',cohort:'SSP 2016',connected:false},
+  {name:'Ana Morales',role:'SpaceX Engineer',cohort:'SSP 2020',connected:false},
+  {name:'Kwame Asante',role:'Ghana Remote Sensing',cohort:'SSP 2022',connected:true},
+  {name:'Naledi Dlamini',role:'South African NSpace',cohort:'SSP 2021',connected:true},
+];
+
+function initNodes(){
+  const W=canvas.width,H=canvas.height;
+  nodes=alumni.map((a,i)=>({
+    ...a,
+    x:W*.1+Math.random()*W*.8,
+    y:H*.1+Math.random()*H*.8,
+    vx:(Math.random()-.5)*.4,
+    vy:(Math.random()-.5)*.4,
+    r:a.connected?7:4.5,
+    pulsePhase:Math.random()*Math.PI*2,
+    idx:i,
+  }));
+  // Center node = Amara
+  nodes.push({name:'Dr. Amara Osei-Bonsu',role:'AU Space Policy Director',cohort:'SSP 2011',connected:true,x:W/2,y:H/2,vx:0,vy:0,r:10,pulsePhase:0,isCenter:true});
+}
+
+function resize(){
+  canvas.width=canvas.parentElement.clientWidth;
+  canvas.height=canvas.parentElement.clientHeight;
+  initNodes();
+}
+window.addEventListener('resize',resize);
+resize();
+
+canvas.addEventListener('mousemove',e=>{
+  const rect=canvas.getBoundingClientRect();
+  mouse={x:e.clientX-rect.left,y:e.clientY-rect.top};
+  let found=null;
+  nodes.forEach(n=>{
+    const d=Math.hypot(n.x-mouse.x,n.y-mouse.y);
+    if(d<n.r*2.5)found=n;
+  });
+  if(found){
+    tooltip.style.display='block';
+    tooltip.style.left=(mouse.x+14)+'px';
+    tooltip.style.top=(mouse.y-14)+'px';
+    tooltip.querySelector('.tt-name').textContent=found.name;
+    tooltip.querySelector('.tt-role').textContent=found.role;
+    tooltip.querySelector('.tt-cohort').textContent=found.cohort;
+  }else{
+    tooltip.style.display='none';
+  }
+});
+canvas.addEventListener('mouseleave',()=>{tooltip.style.display='none'});
+
+let animFrame;
+function drawNetwork(){
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const t=Date.now()/1000;
+
+  // Move nodes
+  nodes.forEach(n=>{
+    if(n.isCenter)return;
+    n.x+=n.vx;n.y+=n.vy;
+    if(n.x<30||n.x>W-30)n.vx*=-1;
+    if(n.y<30||n.y>H-30)n.vy*=-1;
+    // Gentle center gravity
+    const center=nodes[nodes.length-1];
+    const dx=center.x-n.x,dy=center.y-n.y;
+    const dist=Math.hypot(dx,dy);
+    if(dist>120){n.vx+=dx/dist*.01;n.vy+=dy/dist*.01;}
+    // Speed cap
+    const spd=Math.hypot(n.vx,n.vy);
+    if(spd>.8){n.vx/=spd*.8;n.vy/=spd*.8;}
+  });
+
+  const center=nodes[nodes.length-1];
+  // Draw connections
+  nodes.forEach(n=>{
+    if(n.isCenter)return;
+    const connected=n.connected;
+    const dx=n.x-center.x,dy=n.y-center.y;
+    const dist=Math.hypot(dx,dy);
+    if(dist<250||connected){
+      const alpha=connected?.25:.08;
+      const pulse=connected?(Math.sin(t*1.5+n.pulsePhase)*.5+.5)*alpha+alpha*.5:alpha;
+      ctx.beginPath();
+      ctx.moveTo(center.x,center.y);
+      ctx.lineTo(n.x,n.y);
+      ctx.strokeStyle=connected?`rgba(232,197,71,${pulse})`:`rgba(71,184,232,${pulse})`;
+      ctx.lineWidth=connected?1.5:.8;
+      ctx.stroke();
+    }
+    // Node-node connections
+    nodes.forEach(m=>{
+      if(m===n||m.isCenter)return;
+      const d=Math.hypot(n.x-m.x,n.y-m.y);
+      if(d<100&&n.connected&&m.connected){
+        ctx.beginPath();
+        ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);
+        ctx.strokeStyle='rgba(232,197,71,.06)';
+        ctx.lineWidth=.6;ctx.stroke();
+      }
+    });
+  });
+
+  // Draw nodes
+  nodes.forEach(n=>{
+    const pulse=Math.sin(t*2+n.pulsePhase)*.3+.7;
+    const hovered=Math.hypot(n.x-mouse.x,n.y-mouse.y)<n.r*2.5;
+    const r=hovered?n.r*1.6:n.r;
+    if(n.isCenter){
+      // Pulse ring
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,r+8+Math.sin(t*1.5)*4,0,Math.PI*2);
+      ctx.strokeStyle='rgba(232,197,71,.15)';
+      ctx.lineWidth=1;ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,r+3,0,Math.PI*2);
+      ctx.strokeStyle='rgba(232,197,71,.3)';
+      ctx.lineWidth=1.5;ctx.stroke();
+    }
+    // Glow
+    const grd=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,r*3);
+    const color=n.connected?'232,197,71':'71,184,232';
+    grd.addColorStop(0,`rgba(${color},${.2*pulse})`);
+    grd.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.beginPath();ctx.arc(n.x,n.y,r*3,0,Math.PI*2);
+    ctx.fillStyle=grd;ctx.fill();
+    // Node
+    ctx.beginPath();ctx.arc(n.x,n.y,r,0,Math.PI*2);
+    ctx.fillStyle=n.connected?`rgba(232,197,71,${.8*pulse})`:`rgba(71,184,232,${.5*pulse})`;
+    ctx.fill();
+    if(n.isCenter){
+      ctx.beginPath();ctx.arc(n.x,n.y,r,0,Math.PI*2);
+      ctx.strokeStyle='rgba(232,197,71,.8)';ctx.lineWidth=2;ctx.stroke();
+    }
+  });
+  animFrame=requestAnimationFrame(drawNetwork);
+}
+drawNetwork();
+
+// ── COHORT GRID ──
+const cohorts=[
+  {year:'2006',count:42,flags:'🇫🇷🇩🇪🇺🇸🇷🇺'},
+  {year:'2008',count:48,flags:'🇯🇵🇨🇦🇬🇧🇮🇳'},
+  {year:'2010',count:55,flags:'🇧🇷🇳🇱🇰🇷🇦🇺'},
+  {year:'2011',count:62,flags:'🇬🇭🇮🇹🇦🇪🇧🇷'},
+  {year:'2014',count:71,flags:'🇨🇳🇮🇱🇵🇱🇿🇦'},
+  {year:'2016',count:68,flags:'🇲🇽🇸🇬🇸🇦🇺🇦'},
+  {year:'2018',count:74,flags:'🇳🇬🇦🇷🇳🇿🇹🇭'},
+  {year:'2020',count:58,flags:'🇪🇬🇨🇱🇵🇹🇸🇪'},
+  {year:'2022',count:80,flags:'🇰🇪🇮🇩🇵🇰🇨🇴'},
+  {year:'2023',count:85,flags:'🇪🇹🇻🇳🇷🇴🇵🇭'},
+  {year:'2024',count:88,flags:'🇹🇿🇲🇦🇪🇨🇧🇩'},
+  {year:'2025',count:92,flags:'🇩🇿🇳🇵🇸🇳🇬🇹'},
+];
+const cg=document.getElementById('cohortGrid');
+cohorts.forEach(c=>{
+  const el=document.createElement('div');
+  el.className='cohort-cell'+(c.year==='2011'?' active':'');
+  el.innerHTML=`<div class="cohort-year">${c.year}</div><div class="cohort-count">${c.count}</div><div class="cohort-label">Alumni</div><div class="cohort-flags">${c.flags}</div>`;
+  el.onclick=()=>{
+    document.querySelectorAll('.cohort-cell').forEach(x=>x.classList.remove('active'));
+    el.classList.add('active');
+  };
+  cg.appendChild(el);
+});
+
+// ── LIVE FEED ──
+const feedData=[
+  {icon:'🛰️',bg:'rgba(71,184,232,.15)',text:'<strong>Kenji Watanabe</strong> (SSP 2011 · JAXA) just published a paper on lunar logistics — co-authored with 3 ISU alumni',time:'2m ago'},
+  {icon:'🎓',bg:'rgba(232,197,71,.12)',text:'<strong>Yemi Adeyemi</strong> (SSP 2019 · Nigeria) accepted an ISU mentorship role for SSP 2025',time:'14m ago'},
+  {icon:'🌍',bg:'rgba(71,232,160,.12)',text:'<strong>ISU Executive Program · Nairobi</strong> inaugural cohort applications now open — 60 seats across 12 African nations',time:'1h ago'},
+  {icon:'🚀',bg:'rgba(196,71,232,.12)',text:'<strong>Carlos Mendes</strong> (SSP 2011 · Brazil) referenced your AU policy framework in the COSPAR 2025 session',time:'3h ago'},
+  {icon:'⭐',bg:'rgba(232,197,71,.12)',text:'<strong>Naledi Dlamini</strong> (SSP 2021 · South Africa) connected with you — "Your work on AU policy is what made me apply to ISU"',time:'6h ago'},
+  {icon:'📡',bg:'rgba(71,184,232,.15)',text:'<strong>Mission Debrief 2025</strong> · 847 alumni registered · 44 countries represented · Siam Proctor hosting',time:'12h ago'},
+];
+const fi=document.getElementById('feedItems');
+feedData.forEach((f,i)=>{
+  const el=document.createElement('div');
+  el.className='feed-item';
+  el.style.animationDelay=(i*.15)+'s';
+  el.innerHTML=`<div class="feed-icon" style="background:${f.bg}">${f.icon}</div><div class="feed-text">${f.text}</div><div class="feed-time">${f.time}</div>`;
+  fi.appendChild(el);
+});
+
+// ── MODALS ──
+const crewDetails=[
+  {flag:'🇯🇵',name:'Kenji Watanabe',role:'Launch Director · JAXA',cohort:'SSP 2011',detail:"Led 3 H3 rocket launches. Co-authored the Lunar Resource Protocol with Amara in their SSP team project — now cited in JAXA's long-range planning documents.",shared:'Lunar Resource Governance Framework, SSP 2011'},
+  {flag:'🇮🇹',name:'Sofia Marchetti',role:'CEO · Orbital Logistics SpA',detail:'Founded first European commercial in-space servicing company. Raised €180M Series C. ISU network was her first investor introduction.',cohort:'SSP 2011',shared:'In-Orbit Services Study Team, SSP 2011'},
+  {flag:'🇦🇪',name:'Yusuf Al-Rashid',role:'CTO · Gulf Space Agency',detail:"Architected the UAE's remote sensing constellation. References ISU's interdisciplinary model as foundational to his team-building philosophy.",cohort:'SSP 2011',shared:'Earth Observation Applications, SSP 2011'},
+  {flag:'🇮🇳',name:'Priya Nair',role:'Astronaut Candidate · ISRO',detail:'Shortlisted for Gaganyaan mission. Maintains that the diversity of her SSP cohort prepared her for the multinational dynamics of the ISS program.',cohort:'SSP 2011',shared:'Human Spaceflight Study Group, SSP 2011'},
+  {flag:'🇧🇷',name:'Carlos Mendes',role:'Director · Brazilian Space Agency',detail:"Leads Brazil's Earth observation and climate monitoring from space. Cited Amara's AU policy framework at COSPAR 2025.",cohort:'SSP 2011',shared:'Space Applications for Sustainable Development, SSP 2011'},
+  {flag:'🇷🇺',name:'Elena Kozlov',role:'Space Law Prof · MIT',detail:"Teaches Space Law at MIT. Authored the definitive textbook on Outer Space Treaty compliance in the commercial era. Amara's MSS thesis advisor.",cohort:'SSP 2011',shared:'Space Law & Policy Workshop, SSP 2011'},
+];
+function openCrewModal(i){
+  const c=crewDetails[i];
+  document.getElementById('crewModalContent').innerHTML=`
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+      <div style="font-size:2.5rem;width:56px;height:56px;border-radius:50%;background:rgba(232,197,71,.1);border:2px solid rgba(232,197,71,.3);display:flex;align-items:center;justify-content:center">${c.flag}</div>
+      <div><div style="font-family:'Playfair Display',serif;font-size:1.2rem;color:white;margin-bottom:4px">${c.name}</div><div style="font-size:.68rem;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase">${c.role}</div></div>
+    </div>
+    <div style="font-size:.8rem;color:var(--text-mid);line-height:1.7;margin-bottom:18px">${c.detail}</div>
+    <div style="background:rgba(232,197,71,.06);border:1px solid rgba(232,197,71,.15);border-radius:10px;padding:14px;margin-bottom:20px">
+      <div style="font-size:.58rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:6px">Shared Mission</div>
+      <div style="font-size:.78rem;color:white">${c.shared}</div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-primary" onclick="closeModal('crewModal')">Send Message</button>
+      <button class="btn-secondary" onclick="closeModal('crewModal')">View Full Profile</button>
+    </div>`;
+  openModal('crewModal');
+}
+function showAllCrew(){
+  document.getElementById('crewModalContent').innerHTML=`
+    <div style="margin-bottom:20px"><div class="section-eyebrow">SSP 2011</div><div class="section-title">All 87 Alumni</div></div>
+    <div style="font-size:.82rem;color:var(--text-mid);line-height:1.7;margin-bottom:20px">Your full SSP 2011 cohort spans 34 countries and 6 continents. Members are currently active in space agencies, commercial NewSpace ventures, policy institutions, and academia across the globe.</div>
+    <div style="background:rgba(71,184,232,.06);border:1px solid rgba(71,184,232,.15);border-radius:10px;padding:16px;margin-bottom:20px;text-align:center">
+      <div style="font-size:2rem;font-family:'Playfair Display',serif;color:var(--blue);margin-bottom:4px">87</div>
+      <div style="font-size:.65rem;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase">Alumni · 34 Countries · 6 Continents</div>
+    </div>
+    <button class="btn-primary" onclick="closeModal('crewModal')" style="width:100%">Request Full Directory Access</button>`;
+  openModal('crewModal');
+}
+
+const missionDetails={
+  faculty:{icon:'🎓',title:'Become ISU Faculty',detail:"Siam Proctor has personally recommended you. ISU faculty are the connective tissue between theory and practice in the space sector. You would lead a policy track at SSP 2026, mentoring 20 participants through a real-world challenge you define. Time commitment: 2 weeks on-site + 6 months of preparation. Compensation: ISU Faculty fellowship + full network access.",cta:'Express Interest'},
+  executive:{icon:'🌍',title:'Executive Program · Nairobi 2026',detail:"The first ISU Executive Space Course on the African continent. 3 days. 60 decision-makers from government, finance, and industry across 15 African nations. You would co-design the curriculum and serve as the anchor faculty voice for space policy and regulation. This is the program that makes ISU relevant to an entire continent.",cta:'Join Planning Committee'},
+  mentor:{icon:'🛰️',title:'SSP 2025 Mentor · Singapore',detail:"8 weeks alongside the next generation. Your mentees would work on a real challenge in your domain — you define the problem, they attempt the solution, you debrief. The research is unambiguous: this is the highest-leverage learning intervention that exists. And for you, it's how the network stays alive.",cta:'Apply as Mentor'},
+};
+function selectMission(el,key){
+  const m=missionDetails[key];
+  document.getElementById('missionModalContent').innerHTML=`
+    <div style="text-align:center;margin-bottom:20px;font-size:2.5rem">${m.icon}</div>
+    <div class="section-title" style="font-size:1.2rem;margin-bottom:12px;text-align:center">${m.title}</div>
+    <div style="font-size:.82rem;color:var(--text-mid);line-height:1.7;margin-bottom:24px">${m.detail}</div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn-primary" onclick="closeModal('missionModal')">${m.cta}</button>
+      <button class="btn-secondary" onclick="closeModal('missionModal')">Learn More</button>
+    </div>`;
+  openModal('missionModal');
+}
+function openRespond(){openModal('respondModal')}
+function openDebrief(){
+  document.getElementById('missionModalContent').innerHTML=`
+    <div style="margin-bottom:20px"><div class="section-eyebrow">Annual Event</div><div class="section-title">Mission Debrief 2025</div></div>
+    <div style="background:rgba(232,197,71,.06);border:1px solid rgba(232,197,71,.15);border-radius:12px;padding:18px;margin-bottom:18px">
+      <div style="font-size:.58rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:10px">Event Details</div>
+      <div style="font-size:.8rem;color:var(--text-mid);line-height:1.8">📅 November 2025 · Strasbourg + Global<br>🎙️ Hosted by Dr. Siam Proctor<br>🌍 847 alumni registered · 44 countries<br>🎯 Format: Cohort reunions + sector panels + next mission sessions</div>
+    </div>
+    <div style="font-size:.82rem;color:var(--text-mid);line-height:1.7;margin-bottom:20px">This is the annual moment where the ISU network becomes visible to itself. Not a conference — a debrief. What did your cohort accomplish? What did the sector learn? What is the next mission?</div>
+    <button class="btn-primary" onclick="closeModal('missionModal')" style="width:100%">Register Now</button>`;
+  openModal('missionModal');
+}
+function sendResponse(){
+  closeModal('respondModal');
+  setTimeout(()=>openModal('successModal'),200);
+}
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+</script>
+</body>
+</html>
